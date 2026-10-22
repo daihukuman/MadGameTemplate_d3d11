@@ -103,7 +103,7 @@ public:
 	static ID3DBlob* CompileShader(const wchar_t* shadername,const char* shadertype) {
 		ID3DBlob* blob;
 
-		D3DCompileFromFile(
+		HRESULT hr = D3DCompileFromFile(
 			shadername,
 			nullptr,
 			nullptr,
@@ -115,9 +115,20 @@ public:
 			nullptr
 		);
 
-		if (!blob) {
-			return;
+		if (FAILED(hr)) {
+			OutputDebugStringW(shadername);
+			OutputDebugStringW(L"\n");
+
+			OutputDebugStringA(
+				blob
+				? (const char*)blob->GetBufferPointer()
+				: "Shader compilation failed.\n"
+			);
+
+			if (blob) blob->Release();
+			return nullptr;
 		}
+
 		return blob;
 	}
 
@@ -149,21 +160,22 @@ public:
 
 	}
 
-	static void SetSRV(ID3D11Texture2D* texture, ID3D11PixelShader* pixelShader) {
+	static ID3D11ShaderResourceView* CreateSRV(
+		ID3D11Texture2D* texture
+	) {
+		ID3D11ShaderResourceView* srv = nullptr;
 
-		ID3D11ShaderResourceView* srv;
-
-		Shared_data::Direct3D::device->CreateShaderResourceView(
+		HRESULT hr = Shared_data::Direct3D::device->CreateShaderResourceView(
 			texture,
 			nullptr,
 			&srv
 		);
 
-		Shared_data::Direct3D::context->PSSetShaderResources(0, 1, &srv);
-		Shared_data::Direct3D::context->PSSetShader(pixelShader, nullptr, 0);
+		if (FAILED(hr)) {
+			return nullptr;
+		}
 
-		srv->Release();
-
+		return srv;
 	}
 
 };

@@ -4,7 +4,7 @@ struct output
     float2 uv : TEXCOORD;
 };
 
-output main( float4 pos : POSITION, float2 uv : TEXCOORD ) : SV_POSITION
+output main( float4 pos : POSITION, float2 uv : TEXCOORD0 )
 {
     
     output op;

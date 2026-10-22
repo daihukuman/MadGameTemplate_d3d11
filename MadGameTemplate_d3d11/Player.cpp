@@ -18,8 +18,33 @@ Vertex vertices[] = {
 
 Player::Player() {};
 
+Player::~Player() {
+    if (texture) {
+        texture->Release();
+    }
+    if (sampler) {
+        sampler->Release();
+    }
+    if (vertexBuffer) {
+        vertexBuffer->Release();
+    }
+    if (srv) {
+        srv->Release();
+    }
+}
+
 void Player::Spawn() {
-    ID3D11Buffer* vertexBuffer = nullptr;
+
+    DXUtil::LoadTextureFromFile("C:\\Users\\daihu\\Downloads\\0094.png", &texture);
+
+    assert(texture != nullptr);
+
+    srv = DXUtil::CreateSRV(texture);
+
+    if (!srv) {
+        MessageBoxW(nullptr, L"SRV creation failed", L"Error", MB_OK);
+        return;
+    }
 
     D3D11_BUFFER_DESC desc{};
     desc.ByteWidth = sizeof(vertices);
@@ -35,28 +60,7 @@ void Player::Spawn() {
         &vertexBuffer
     );
 
-    assert(SUCCEEDED(hr));
-
-    D3D11_INPUT_ELEMENT_DESC layout[] = {
-    {
-        "SV_POSITION", 0,
-        DXGI_FORMAT_R32G32B32_FLOAT,
-        0, 0,
-        D3D11_INPUT_PER_VERTEX_DATA, 0
-    },
-    {
-        "TEXCOORD", 0,
-        DXGI_FORMAT_R32G32_FLOAT,
-        0, 12,
-        D3D11_INPUT_PER_VERTEX_DATA, 0
-    }
-    };
-
-    ID3D11InputLayout* inputLayout = nullptr;
-
-    
-
-    ID3D11SamplerState* sampler = nullptr;
+    assert(SUCCEEDED(hr));    
 
     D3D11_SAMPLER_DESC samplerDesc{};
 
@@ -65,7 +69,7 @@ void Player::Spawn() {
     samplerDesc.AddressV = D3D11_TEXTURE_ADDRESS_CLAMP;
     samplerDesc.AddressW = D3D11_TEXTURE_ADDRESS_CLAMP;
 
-    HRESULT hr = Shared_data::Direct3D::device->CreateSamplerState(
+    Shared_data::Direct3D::device->CreateSamplerState(
         &samplerDesc,
         &sampler
     );
@@ -75,7 +79,7 @@ void Player::Spawn() {
     UINT stride = sizeof(Vertex);
     UINT offset = 0;
 
-    context->IASetInputLayout(inputLayout);
+    context->IASetInputLayout(Shared_data::Direct3D::Shader::TextureLayout);
     context->IASetVertexBuffers(
         0, 1, &vertexBuffer, &stride, &offset
     );
@@ -84,8 +88,26 @@ void Player::Spawn() {
     );
 
     context->VSSetShader(Shared_data::Direct3D::Shader::TextureVS, nullptr, 0);
-    DXUtil::SetSRV(texture.Get(), Shared_data::Direct3D::Shader::TextureFS);
 
     context->PSSetSamplers(0, 1, &sampler);
 
+}
+
+void Player::Think(float deltatime) {
+    
+}
+
+void Player::Render() {
+
+    auto context = Shared_data::Direct3D::context;
+
+    context->PSSetShaderResources(0, 1, &srv);
+
+    context->PSSetShader(
+        Shared_data::Direct3D::Shader::TextureFS,
+        nullptr,
+        0
+    );
+
+    context->Draw(6, 0);
 }

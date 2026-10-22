@@ -14,6 +14,7 @@ class Game
 public:
 
 	Game(HWND hWnd, HINSTANCE hInst);
+	~Game();
 
 	static LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wp, LPARAM lp);
 

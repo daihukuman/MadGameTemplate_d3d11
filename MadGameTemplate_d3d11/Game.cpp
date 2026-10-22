@@ -1,6 +1,8 @@
 #include "Game.h"
 #include "DXUtil.h"
 
+#include "Player.h"
+
 Game::Game(HWND hWnd, HINSTANCE hInst) {
 
 	WNDCLASSW wc{};
@@ -15,11 +17,11 @@ Game::Game(HWND hWnd, HINSTANCE hInst) {
 		L"daihukuman_game",
 		L"Game",
 		WS_VISIBLE | WS_CHILD,
-		0, 0, 100, 100,
+		0, 0, 1920, 1080,
 		hWnd,
 		nullptr,
 		hInst,
-		nullptr
+		this
 	);
 
 	Shared_data::Window = Window;
@@ -29,10 +31,11 @@ Game::Game(HWND hWnd, HINSTANCE hInst) {
 
 	desc.BufferCount = 2;
 	desc.BufferDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
-	desc.OutputWindow = hWnd;
+	desc.OutputWindow = Window;
 	desc.SampleDesc.Count = 1;
-	desc.SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD;
+	desc.SwapEffect = DXGI_SWAP_EFFECT_DISCARD;
 	desc.Windowed = TRUE;
+	desc.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
 
 	HRESULT hr = D3D11CreateDeviceAndSwapChain(
 		nullptr,
@@ -49,6 +52,56 @@ Game::Game(HWND hWnd, HINSTANCE hInst) {
 		&Shared_data::Direct3D::p_context
 	);
 
+	D3D11_VIEWPORT vp{};
+	vp.TopLeftX = 0.0f;
+	vp.TopLeftY = 0.0f;
+	vp.Width = 1920.0f;
+	vp.Height = 1080.0f;
+	vp.MinDepth = 0.0f;
+	vp.MaxDepth = 1.0f;
+
+	Shared_data::Direct3D::context->RSSetViewports(1, &vp);
+
+	ID3D11Texture2D* backBuffer = nullptr;
+
+	hr = Shared_data::Direct3D::swapchain->GetBuffer(
+		0,
+		__uuidof(ID3D11Texture2D),
+		(void**)&backBuffer
+	);
+
+	if (FAILED(hr)) {
+		MessageBoxW(NULL, L"GetBuffer failed", L"Error", MB_OK);
+		return;
+	}
+
+	hr = Shared_data::Direct3D::device->CreateRenderTargetView(
+		backBuffer,
+		nullptr,
+		&Shared_data::Direct3D::p_Rendertarget
+	);
+
+	Shared_data::Direct3D::context->OMSetRenderTargets(
+		1,
+		&Shared_data::Direct3D::p_Rendertarget,
+		nullptr
+	);
+
+	backBuffer->Release();
+
+	if (FAILED(hr)) {
+		wchar_t message[128];
+
+		swprintf_s(
+			message,
+			L"CreateRenderTargetView failed: 0x%08X",
+			(unsigned int)hr
+		);
+
+		MessageBoxW(NULL, message, L"Direct3D Error", MB_OK);
+		return;
+	}
+
 	D3D11_INPUT_ELEMENT_DESC layout[] = {
 	{
 		"POSITION", 0,
@@ -64,19 +117,15 @@ Game::Game(HWND hWnd, HINSTANCE hInst) {
 	}
 	};
 
-	if (FAILED(hr)) {
-		MessageBoxW(NULL, L"Error", L"Error", MB_OK);
-	}
-
 	ID3DBlob* vsBlob = DXUtil::CompileShader(
 		L"TextureVS.hlsl", "vs_5_0"
 	);
 
 	ID3DBlob* psBlob = DXUtil::CompileShader(
-		L"TexturePS.hlsl", "ps_5_0"
+		L"TextureFS.hlsl", "ps_5_0"
 	);
 
-	HRESULT hr = Shared_data::Direct3D::device->CreateInputLayout(
+	hr = Shared_data::Direct3D::device->CreateInputLayout(
 		layout,
 		2,
 		vsBlob->GetBufferPointer(),
@@ -92,6 +141,16 @@ Game::Game(HWND hWnd, HINSTANCE hInst) {
 	psBlob->Release();
 	vsBlob->Release();
 
+	Player* player = new Player();
+	player->Spawn();
+	Shared_data::Entities.push_back(player);
+
+}
+
+Game::~Game() {
+	for (Entity* ent : Shared_data::Entities) {
+		delete ent;
+	}
 }
 
 LRESULT Game::WndProc(HWND hWnd, UINT msg, WPARAM wp, LPARAM lp) {
@@ -104,6 +163,18 @@ LRESULT Game::WndProc(HWND hWnd, UINT msg, WPARAM wp, LPARAM lp) {
 	Game* game = (Game*)GetWindowLongPtrW(hWnd, GWLP_USERDATA);
 	switch (msg)
 	{
+	case WM_CREATE:
+	{
+
+	}
+	break;
+	case WM_PAINT:
+	{
+		PAINTSTRUCT paintStruct{};
+		BeginPaint(hWnd, &paintStruct);
+		EndPaint(hWnd, &paintStruct);
+	}
+	break;
 	case WM_KEYDOWN:
 	{
 		Shared_data::Input::p_keys[wp] = true;
@@ -147,10 +218,16 @@ void Game::Think(const float deltatime) {
 }
 
 void Game::Render() {
+
 	float color[4] = { 0.f, 0.f, 0.f, 1.f };
-	Shared_data::Direct3D::context->ClearRenderTargetView(Shared_data::Direct3D::Rendertarget, color);
+
+	Shared_data::Direct3D::context->ClearRenderTargetView(
+		Shared_data::Direct3D::Rendertarget, color
+	);
+
 	for (Entity* ent : Shared_data::Entities) {
 		ent->Render();
 	}
-	Shared_data::Direct3D::swapchain->Present(1, 0);
+
+	HRESULT hr = Shared_data::Direct3D::swapchain->Present(1, 0);
 }

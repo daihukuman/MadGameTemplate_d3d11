@@ -7,6 +7,7 @@ App::App(HINSTANCE hInstance) : hInst(hInstance) {
 	wc.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
 	wc.lpszClassName = L"daihukuman";
 	wc.hInstance = hInstance;
+	wc.lpfnWndProc = App::WndProc;
 	wc.hCursor = LoadCursorW(NULL, IDC_ARROW);
 
 	RegisterClassW(&wc);
@@ -37,6 +38,11 @@ LRESULT CALLBACK App::WndProc(HWND hWnd, UINT msg, WPARAM wp, LPARAM lp) {
 		app->game = std::make_unique<Game>(app->Window, app->hInst);
 		break;
 	}
+	case WM_DESTROY:
+	{
+		PostQuitMessage(0);
+	}
+	break;
 	default:
 		return DefWindowProcW(hWnd, msg, wp, lp);
 	}

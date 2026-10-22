@@ -8,7 +8,7 @@
 int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, PWSTR, int nCmdshow) {
 	App app(hInst);
 
-	int FrameWait = (1.f / 60.f) * 1000;
+	float FrameWait = (1.f / 60.f) * 1000;
 
 	auto start = std::chrono::steady_clock::now();
 
@@ -22,6 +22,11 @@ int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, PWSTR, int nCmdshow) {
 		{
 			TranslateMessage(&msg);
 			DispatchMessageW(&msg);
+		}
+
+		if (msg.message == WM_QUIT) {
+			Shared_data::running = false;
+			break;
 		}
 
 		auto now = std::chrono::steady_clock::now();
@@ -41,10 +46,6 @@ int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, PWSTR, int nCmdshow) {
 		float elapsed = std::chrono::duration<float>(
 			std::chrono::steady_clock::now() - now
 		).count();
-
-		std::this_thread::sleep_for(
-			std::chrono::duration<float>(FrameWait - elapsed)
-		);
 
 	}
 

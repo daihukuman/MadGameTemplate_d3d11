@@ -22,7 +22,7 @@
     <VCProjectVersion>18.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
     <ProjectGuid>{f96d4abd-442b-422c-8b9b-2a9e808b919b}</ProjectGuid>
-    <RootNamespace>MadGameTemplateDirectXTK</RootNamespace>
+    <RootNamespace>MadGameTemplateDirect3D</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
@@ -83,8 +83,7 @@
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);"d3d11.lib";"d3dcompiler.lib";</AdditionalDependencies>
-      <OutputFile>$(OutDir)$(TargetName)$(TargetExt);"C:\Users\daihu\Projects\MadGameTemplate_DirectXTK\vcpkg_installed\x64-windows\lib"</OutputFile>
-      <AdditionalLibraryDirectories>"C:\Users\daihu\Projects\MadGameTemplate_DirectXTK\vcpkg_installed\x64-windows\lib"</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>"C:\Users\daihu\Projects\MadGameTemplate_d3d11\vcpkg_installed\x64-windows\lib"</AdditionalLibraryDirectories>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
@@ -105,7 +104,7 @@
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);"d3d11.lib";"d3dcompiler.lib";</AdditionalDependencies>
-      <AdditionalLibraryDirectories>"C:\Users\daihu\Projects\MadGameTemplate_DirectXTK\vcpkg_installed\x64-windows\lib"</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>"C:\Users\daihu\Projects\MadGameTemplate_d3d11\vcpkg_installed\x64-windows\lib"</AdditionalLibraryDirectories>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
@@ -124,8 +123,7 @@
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);"d3d11.lib";"d3dcompiler.lib";</AdditionalDependencies>
-      <OutputFile>$(OutDir)$(TargetName)$(TargetExt);"C:\Users\daihu\Projects\MadGameTemplate_DirectXTK\vcpkg_installed\x64-windows\lib"</OutputFile>
-      <AdditionalLibraryDirectories>"C:\Users\daihu\Projects\MadGameTemplate_DirectXTK\vcpkg_installed\x64-windows\lib"</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>"C:\Users\daihu\Projects\MadGameTemplate_d3d11\vcpkg_installed\x64-windows\lib"</AdditionalLibraryDirectories>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
@@ -146,7 +144,7 @@
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);"d3d11.lib";"d3dcompiler.lib";</AdditionalDependencies>
-      <AdditionalLibraryDirectories>"C:\Users\daihu\Projects\MadGameTemplate_DirectXTK\vcpkg_installed\x64-windows\lib"</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>"C:\Users\daihu\Projects\MadGameTemplate_d3d11\vcpkg_installed\x64-windows\lib"</AdditionalLibraryDirectories>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
@@ -154,10 +152,12 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="App.cpp" />
+    <ClCompile Include="DXUtil.cpp" />
     <ClCompile Include="Entity.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Player.cpp" />
+    <ClCompile Include="Shared_data.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="App.h" />
