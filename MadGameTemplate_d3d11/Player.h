@@ -10,6 +10,8 @@ class Player : public Entity
 public:
 	Player();
 
+	void Spawn() override;
+
 	void Think(const float deltatime) override;
 	void Render() override;
 

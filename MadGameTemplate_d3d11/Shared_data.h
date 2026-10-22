@@ -58,5 +58,21 @@ public:
 		static inline IDXGISwapChain*& swapchain = p_swapchain;
 		static inline ID3D11RenderTargetView*& Rendertarget = p_Rendertarget;
 
+		class Shader {
+			friend class Game;
+
+			static ID3D11PixelShader* p_TextureFS;
+			static ID3D11VertexShader* p_TextureVS;
+
+			static ID3D11InputLayout* p_TextureLayout;
+
+		public:
+
+			static inline ID3D11PixelShader*& TextureFS = p_TextureFS;
+			static inline ID3D11VertexShader*& TextureVS = p_TextureVS;
+
+			static inline ID3D11InputLayout*& TextureLayout = p_TextureLayout;
+
+		};
 	};
 };

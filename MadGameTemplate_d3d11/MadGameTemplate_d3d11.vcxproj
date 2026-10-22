@@ -82,7 +82,7 @@
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);"d3d11.lib";</AdditionalDependencies>
+      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);"d3d11.lib";"d3dcompiler.lib";</AdditionalDependencies>
       <OutputFile>$(OutDir)$(TargetName)$(TargetExt);"C:\Users\daihu\Projects\MadGameTemplate_DirectXTK\vcpkg_installed\x64-windows\lib"</OutputFile>
       <AdditionalLibraryDirectories>"C:\Users\daihu\Projects\MadGameTemplate_DirectXTK\vcpkg_installed\x64-windows\lib"</AdditionalLibraryDirectories>
     </Link>
@@ -104,7 +104,7 @@
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);"d3d11.lib";</AdditionalDependencies>
+      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);"d3d11.lib";"d3dcompiler.lib";</AdditionalDependencies>
       <AdditionalLibraryDirectories>"C:\Users\daihu\Projects\MadGameTemplate_DirectXTK\vcpkg_installed\x64-windows\lib"</AdditionalLibraryDirectories>
     </Link>
     <Manifest>
@@ -123,7 +123,7 @@
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);"d3d11.lib";</AdditionalDependencies>
+      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);"d3d11.lib";"d3dcompiler.lib";</AdditionalDependencies>
       <OutputFile>$(OutDir)$(TargetName)$(TargetExt);"C:\Users\daihu\Projects\MadGameTemplate_DirectXTK\vcpkg_installed\x64-windows\lib"</OutputFile>
       <AdditionalLibraryDirectories>"C:\Users\daihu\Projects\MadGameTemplate_DirectXTK\vcpkg_installed\x64-windows\lib"</AdditionalLibraryDirectories>
     </Link>
@@ -145,7 +145,7 @@
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);"d3d11.lib";</AdditionalDependencies>
+      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);"d3d11.lib";"d3dcompiler.lib";</AdditionalDependencies>
       <AdditionalLibraryDirectories>"C:\Users\daihu\Projects\MadGameTemplate_DirectXTK\vcpkg_installed\x64-windows\lib"</AdditionalLibraryDirectories>
     </Link>
     <Manifest>
@@ -154,7 +154,6 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="App.cpp" />
-    <ClCompile Include="DXUtil.cpp" />
     <ClCompile Include="Entity.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="main.cpp" />
@@ -167,6 +166,21 @@
     <ClInclude Include="Game.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Shared_data.h" />
+    <ClInclude Include="Vertex.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="TextureFS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="TextureVS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+    </FxCompile>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

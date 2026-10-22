@@ -1,4 +1,5 @@
 #include "Game.h"
+#include "DXUtil.h"
 
 Game::Game(HWND hWnd, HINSTANCE hInst) {
 
@@ -48,9 +49,48 @@ Game::Game(HWND hWnd, HINSTANCE hInst) {
 		&Shared_data::Direct3D::p_context
 	);
 
+	D3D11_INPUT_ELEMENT_DESC layout[] = {
+	{
+		"POSITION", 0,
+		DXGI_FORMAT_R32G32B32_FLOAT,
+		0, 0,
+		D3D11_INPUT_PER_VERTEX_DATA, 0
+	},
+	{
+		"TEXCOORD", 0,
+		DXGI_FORMAT_R32G32_FLOAT,
+		0, 12,
+		D3D11_INPUT_PER_VERTEX_DATA, 0
+	}
+	};
+
 	if (FAILED(hr)) {
 		MessageBoxW(NULL, L"Error", L"Error", MB_OK);
 	}
+
+	ID3DBlob* vsBlob = DXUtil::CompileShader(
+		L"TextureVS.hlsl", "vs_5_0"
+	);
+
+	ID3DBlob* psBlob = DXUtil::CompileShader(
+		L"TexturePS.hlsl", "ps_5_0"
+	);
+
+	HRESULT hr = Shared_data::Direct3D::device->CreateInputLayout(
+		layout,
+		2,
+		vsBlob->GetBufferPointer(),
+		vsBlob->GetBufferSize(),
+		&Shared_data::Direct3D::Shader::p_TextureLayout
+	);
+
+	Shared_data::Direct3D::Shader::p_TextureVS =
+		DXUtil::CreateVertexShader(vsBlob);
+	Shared_data::Direct3D::Shader::p_TextureFS =
+		DXUtil::CreatePixelShader(psBlob);
+
+	psBlob->Release();
+	vsBlob->Release();
 
 }
 
@@ -107,7 +147,10 @@ void Game::Think(const float deltatime) {
 }
 
 void Game::Render() {
+	float color[4] = { 0.f, 0.f, 0.f, 1.f };
+	Shared_data::Direct3D::context->ClearRenderTargetView(Shared_data::Direct3D::Rendertarget, color);
 	for (Entity* ent : Shared_data::Entities) {
 		ent->Render();
 	}
+	Shared_data::Direct3D::swapchain->Present(1, 0);
 }
