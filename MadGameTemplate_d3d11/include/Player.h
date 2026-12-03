@@ -10,6 +10,9 @@ class Player : public Entity
 {
 	Sprite texture;
 
+	float x = 0;
+	float y = 0;
+
 public:
 	Player();
 	~Player();

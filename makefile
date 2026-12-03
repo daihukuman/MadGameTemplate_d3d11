@@ -3,7 +3,7 @@
 DEBUG ?= 0
 
 ifeq ($(DEBUG), 1)
-    CXXFLAGS := -g -O0
+    CXXFLAGS := -g -O0 -DDEBUG
 	TARGET := x64/Debug/MadGameTemplate_d3d11.exe
 else
     CXXFLAGS := -O2 -DNDEBUG

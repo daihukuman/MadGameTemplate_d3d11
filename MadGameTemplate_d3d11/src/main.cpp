@@ -5,7 +5,17 @@
 #include "App.h"
 #include "Shared_data.h"
 
+#include <cassert>
+
 int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, PWSTR, int nCmdshow) {
+
+#ifdef DEBUG
+	AllocConsole();
+
+    freopen("CONOUT$", "w", stdout);
+    freopen("CONOUT$", "w", stderr);
+#endif
+
 	App app(hInst);
 
 	float FrameWait = (1.f / 60.f) * 1000;

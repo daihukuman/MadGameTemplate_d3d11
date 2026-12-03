@@ -23,11 +23,11 @@ public:
 	class Input {
 		friend class Game;
 
-		static wchar_t p_keys[256];
+		static bool p_keys[256];
 
 	public:
 
-		const static inline wchar_t *keys = p_keys;
+		const static inline bool *keys = p_keys;
 
 		class Mouse {
 			friend class Game;

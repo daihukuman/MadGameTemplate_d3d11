@@ -23,7 +23,7 @@ class Sprite
 		{ -0.5f, -0.5f, 0.0f,  0.0f, 1.0f }
 	};
 
-	DirectX::XMFLOAT2 Size{100.f, 100.f};
+	DirectX::XMFLOAT2 Size{ .5f, .5f};
 	DirectX::XMFLOAT2 Pos{ 0.f, 0.f };
 
 public:

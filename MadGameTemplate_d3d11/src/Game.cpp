@@ -24,6 +24,8 @@ Game::Game(HWND hWnd, HINSTANCE hInst) {
 		this
 	);
 
+	SetFocus(Window);
+
 	Shared_data::Window = Window;
 	Shared_data::hInstance = hInst;
 
@@ -165,7 +167,12 @@ LRESULT Game::WndProc(HWND hWnd, UINT msg, WPARAM wp, LPARAM lp) {
 	{
 	case WM_CREATE:
 	{
-
+		printf("Create\n");
+	}
+	break;
+	case WM_SETFOCUS:
+	{
+		
 	}
 	break;
 	case WM_PAINT:
@@ -175,6 +182,9 @@ LRESULT Game::WndProc(HWND hWnd, UINT msg, WPARAM wp, LPARAM lp) {
 		EndPaint(hWnd, &paintStruct);
 	}
 	break;
+	case WM_MOUSEACTIVATE:
+		SetFocus(hWnd);
+		return MA_ACTIVATE;
 	case WM_KEYDOWN:
 	{
 		Shared_data::Input::p_keys[wp] = true;
@@ -182,6 +192,7 @@ LRESULT Game::WndProc(HWND hWnd, UINT msg, WPARAM wp, LPARAM lp) {
 	break;
 	case WM_KEYUP:
 	{
+		printf("A");
 		Shared_data::Input::p_keys[wp] = false;
 	}
 	break;

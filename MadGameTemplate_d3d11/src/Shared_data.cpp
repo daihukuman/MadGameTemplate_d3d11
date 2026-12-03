@@ -1,7 +1,7 @@
 #include "Shared_data.h"
 
 // Input
-wchar_t Shared_data::Input::p_keys[256] = {};
+bool Shared_data::Input::p_keys[256] = {};
 
 bool Shared_data::Input::Mouse::p_Lbutton = false;
 bool Shared_data::Input::Mouse::p_Rbutton = false;
