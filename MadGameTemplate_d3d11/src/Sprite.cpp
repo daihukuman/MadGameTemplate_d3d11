@@ -81,80 +81,33 @@ Sprite::~Sprite() {
 	}
 }
 
+void Sprite::UpdateVertices() {
+    float left   = Pos.x;
+    float right  = Pos.x + Size.x;
+    float top    = Pos.y;
+    float bottom = Pos.y - Size.y;
+
+    vertices[0] = { left,  top,    0, 0, 0 };
+    vertices[1] = { right, top,    0, 1, 0 };
+    vertices[2] = { right, bottom, 0, 1, 1 };
+
+    vertices[3] = { left,  top,    0, 0, 0 };
+    vertices[4] = { right, bottom, 0, 1, 1 };
+    vertices[5] = { left,  bottom, 0, 0, 1 };
+
+    Shared_data::Direct3D::context->UpdateSubresource(
+        vertexBuffer, 0, nullptr, vertices, 0, 0
+    );
+}
+
 void Sprite::SetPosition(float x, float y) {
-
-	Pos.x = x;
-	Pos.y = y;
-
-	float top = y;
-	float left = x;
-	float right = x + Size.x;
-	float bottom = y + Size.y;
-
-	vertices[0].x = left;
-	vertices[0].y = top;
-
-	vertices[1].x = right;
-	vertices[1].y = top;
-
-	vertices[2].x = right;
-	vertices[2].y = bottom;
-
-	vertices[3].x = left;
-	vertices[3].y = top;
-
-	vertices[4].x = right;
-	vertices[4].y = bottom;
-
-	vertices[5].x = left;
-	vertices[5].y = bottom;
-
-	Shared_data::Direct3D::context->UpdateSubresource(
-		vertexBuffer,
-		0,
-		nullptr,
-		vertices,
-		0,
-		0
-	);
+    Pos = { x, y };
+    UpdateVertices();
 }
 
 void Sprite::SetSize(float width, float height) {
-
-	Size.x = width;
-	Size.y = height;
-
-	float top = Pos.y;
-	float left = Pos.x;
-	float right = Pos.x + width;
-	float bottom = Pos.y + height;
-
-	vertices[0].x = left;
-	vertices[0].y = top;
-
-	vertices[1].x = right;
-	vertices[1].y = top;
-
-	vertices[2].x = right;
-	vertices[2].y = bottom;
-
-	vertices[3].x = left;
-	vertices[3].y = top;
-
-	vertices[4].x = right;
-	vertices[4].y = bottom;
-
-	vertices[5].x = left;
-	vertices[5].y = bottom;
-
-	Shared_data::Direct3D::context->UpdateSubresource(
-		vertexBuffer,
-		0,
-		nullptr,
-		vertices,
-		0,
-		0
-	);
+    Size = { width, height };
+    UpdateVertices();
 }
 
 DirectX::XMFLOAT2 Sprite::GetSize() {

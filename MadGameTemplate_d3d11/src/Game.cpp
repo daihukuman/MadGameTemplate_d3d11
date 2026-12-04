@@ -192,7 +192,6 @@ LRESULT Game::WndProc(HWND hWnd, UINT msg, WPARAM wp, LPARAM lp) {
 	break;
 	case WM_KEYUP:
 	{
-		printf("A");
 		Shared_data::Input::p_keys[wp] = false;
 	}
 	break;

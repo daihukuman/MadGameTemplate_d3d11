@@ -37,6 +37,8 @@ public:
 	DirectX::XMFLOAT2 GetPosition();
 	DirectX::XMFLOAT2 GetSize();
 
+	void UpdateVertices();
+
 	void Render();
 
 };
