@@ -21,6 +21,8 @@ App::App(HINSTANCE hInstance) : hInst(hInstance) {
 		NULL, NULL, hInstance, this
 	);
 
+	ShowWindow(Window, SW_MAXIMIZE);
+
 }
 
 LRESULT CALLBACK App::WndProc(HWND hWnd, UINT msg, WPARAM wp, LPARAM lp) {

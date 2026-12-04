@@ -53,7 +53,7 @@ int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, PWSTR, int nCmdshow) {
 
 		smoothdelta = deltatime;
 
-		std::this_thread::sleep_for( std::chrono::duration<float, std::milli>(FrameWait) );
+		//std::this_thread::sleep_for( std::chrono::duration<float, std::milli>(FrameWait) );
 
 		float elapsed = std::chrono::duration<float>(
 			std::chrono::steady_clock::now() - now
