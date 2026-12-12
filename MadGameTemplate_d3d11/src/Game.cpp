@@ -9,6 +9,7 @@ Game::Game(HWND hWnd, HINSTANCE hInst) {
 	wc.lpfnWndProc = Game::WndProc;
 	wc.lpszClassName = L"daihukuman_game";
 	wc.hInstance = hInst;
+	wc.hCursor = LoadCursorW(NULL, (LPCWSTR)IDC_ARROW);
 
 	RegisterClassW(&wc);
 
@@ -157,7 +158,7 @@ Game::~Game() {
 
 LRESULT Game::WndProc(HWND hWnd, UINT msg, WPARAM wp, LPARAM lp) {
 	if (msg == WM_NCCREATE) {
-		CREATESTRUCTW* cs = (CREATESTRUCT*)lp;
+		CREATESTRUCTW* cs = (CREATESTRUCTW*)lp;
 		Game* game = (Game*)cs->lpCreateParams;
 		game->Window = hWnd;
 		SetWindowLongPtrW(hWnd, GWLP_USERDATA, (LONG_PTR)game);

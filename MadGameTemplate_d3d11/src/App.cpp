@@ -8,7 +8,7 @@ App::App(HINSTANCE hInstance) : hInst(hInstance) {
 	wc.lpszClassName = L"daihukuman";
 	wc.hInstance = hInstance;
 	wc.lpfnWndProc = App::WndProc;
-	wc.hCursor = LoadCursorW(NULL, IDC_ARROW);
+	wc.hCursor = LoadCursorW(NULL, (LPCWSTR)IDC_ARROW);
 
 	RegisterClassW(&wc);
 
